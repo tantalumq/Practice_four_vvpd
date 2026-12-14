@@ -9,6 +9,8 @@ def creating_array():
         if choice_len == "1":
             length_rows = int(input("Enter the vertical size of your array\n"))
             length_cols = int(input("Enter the horizontal size of your array\n"))
+            if length_rows <= 0 or length_cols <= 0:
+                raise ValueError
         elif choice_len == "2":
             return np.array([])
         else:
@@ -131,7 +133,7 @@ while True:
             arr = creating_array()
 
         elif choice == "2":
-            if len(arr) == 0:
+            if arr.size == 0:
                 print("Your array is empty!\n" + "You need to create it first!")
             else:
                 print(arr)
