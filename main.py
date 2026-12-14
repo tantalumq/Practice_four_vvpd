@@ -12,7 +12,7 @@ def creating_array():
             if length_rows <= 0 or length_cols <= 0:
                 raise ValueError
         elif choice_len == "2":
-            return np.array([])
+            return None
         else:
             raise ValueError
 
@@ -130,8 +130,9 @@ while True:
         )
 
         if choice == "1":
-            arr = creating_array()
-
+            new_arr = creating_array()
+            if new_arr is not None:
+                arr = new_arr
         elif choice == "2":
             if arr.size == 0:
                 print("Your array is empty!\n" + "You need to create it first!")
@@ -139,7 +140,7 @@ while True:
                 print(arr)
 
         elif choice == "3":
-            if len(arr) == 0:
+            if arr.size == 0:
                 print("Your array is empty!\n" + "You need to create it first!")
             else:
                 functions(arr)
